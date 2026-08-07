@@ -1,0 +1,8 @@
+{
+  "name": "Boutique Inventory Manager",
+  "description": "Inventory, sales, and customer management app for ladies clothing and shoe shops, featuring multi-shop support and camera integration.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}
