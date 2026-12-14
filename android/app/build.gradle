@@ -1,6 +1,7 @@
 apply plugin: 'com.android.application'
 
-def ciVersionCode = (System.getenv("APP_VERSION_CODE") ?: "1").toInteger()
+def rawVersionCode = System.getenv("APP_VERSION_CODE")
+def ciVersionCode = (rawVersionCode != null && rawVersionCode.isInteger() && rawVersionCode.toInteger() > 0) ? rawVersionCode.toInteger() : 1
 def ciVersionName = System.getenv("APP_VERSION_NAME") ?: "1.0.0"
 
 def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -38,7 +39,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
             }
