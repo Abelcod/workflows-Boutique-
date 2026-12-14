@@ -1,0 +1,16 @@
+# Preserve binary files untouched across Git commits and platforms
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.keystore binary
+*.jks binary
+*.apk binary
+*.aab binary
+
+# Ensure Unix line endings for shell scripts and Gradle wrapper
+gradlew text eol=lf
+*.sh text eol=lf
+gradlew.bat text eol=crlf

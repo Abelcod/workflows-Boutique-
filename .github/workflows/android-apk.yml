@@ -44,14 +44,20 @@ jobs:
       - name: Setup Android SDK (API 36)
         uses: android-actions/setup-android@v3
         with:
-          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
 
       - name: Accept Android SDK licenses
         shell: bash
         run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
-      - name: Setup Gradle
+      - name: Setup Gradle 8.14.3
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+          validate-wrappers: false
 
       - name: Resolve app version
         id: version
@@ -88,9 +94,6 @@ jobs:
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
-      - name: Grant execute permission to Gradle wrapper
-        run: chmod +x android/gradlew
-
       - name: Build Debug APK
         env:
           APP_VERSION_NAME: ${{ steps.version.outputs.name }}
@@ -98,7 +101,7 @@ jobs:
         run: |
           mkdir -p release-apks
           cd android
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          gradle assembleDebug --no-daemon --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk \
             "../release-apks/BruktawitBoutique-v${APP_VERSION_NAME}-debug.apk"
 
@@ -132,7 +135,7 @@ jobs:
         run: |
           echo "$KEYSTORE_B64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
           cd android
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          gradle assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk \
             "../release-apks/BruktawitBoutique-v${APP_VERSION_NAME}-release.apk"
 
