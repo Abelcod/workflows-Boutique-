@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bruktawit Boutique</string>
+    <string name="title_activity_main">Bruktawit Boutique</string>
+    <string name="package_name">com.abelhailemichael.boutiqueinventory</string>
+    <string name="custom_url_scheme">com.abelhailemichael.boutiqueinventory</string>
+</resources>

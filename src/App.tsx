@@ -5,7 +5,9 @@ import { Inventory } from "./pages/Inventory";
 import { AddItem } from "./pages/AddItem";
 import { EditItem } from "./pages/EditItem";
 import { POS } from "./pages/POS";
+import { Sync } from "./pages/Sync";
 import { Settings } from "./pages/Settings";
+import { DeviceNotificationBridge } from "./components/DeviceNotificationBridge";
 import React, { useEffect } from "react";
 import { useStore } from "./store";
 
@@ -31,7 +33,12 @@ function AppInitializer({ children }: { children: React.ReactNode }) {
     }
   }, [categories.length, addCategory]);
 
-  return <>{children}</>;
+  return (
+    <>
+      <DeviceNotificationBridge />
+      {children}
+    </>
+  );
 }
 
 export default function App() {
@@ -45,6 +52,7 @@ export default function App() {
             <Route path="inventory/new" element={<AddItem />} />
             <Route path="inventory/edit/:id" element={<EditItem />} />
             <Route path="pos" element={<POS />} />
+            <Route path="sync" element={<Sync />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

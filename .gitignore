@@ -1,8 +1,30 @@
+# Dependencies & Web Build
 node_modules/
 build/
 dist/
 coverage/
 .DS_Store
 *.log
+
+# Environment files
 .env*
 !.env.example
+
+# Android / Gradle Build Outputs & Secrets
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+android/.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+release-apks/
+
+# Workspace / Editor Metadata
+.aistudio/
+.vscode/
+.idea/

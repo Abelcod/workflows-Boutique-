@@ -5,6 +5,26 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+const etbNumberFormatter = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+export function formatETB(
+  amount: number,
+  options?: { signed?: boolean }
+): string {
+  const safe = Number.isFinite(amount) ? amount : 0;
+  const absFormatted = etbNumberFormatter.format(Math.abs(safe));
+  if (safe < 0) {
+    return `-ETB ${absFormatted}`;
+  }
+  if (options?.signed) {
+    return `+ETB ${absFormatted}`;
+  }
+  return `ETB ${absFormatted}`;
+}
+
 // Function to compress image using canvas
 export function compressImage(file: File, maxWidth = 800, maxHeight = 800, quality = 0.7): Promise<string> {
   return new Promise((resolve, reject) => {
